@@ -13,6 +13,7 @@ Kettlebell-Trainings werden häufig auf Papier oder in Notizen festgehalten, wod
 - **SharePic**: PNG-Bild mit Datum und allen Trainings des gewählten Tages in der aktiven Sprache; Vorschau; Teilen über die Web Share API oder Speichern als Bild.
 - **Share-Datei**: JSON-Export mit versioniertem Schema und allen Trainings des Tages (Übungsnamen in der aktiven Sprache); Download und Teilen über die Web Share API.
 - **PWA**: Manifest, Service Worker, Offline-Nutzung und lokalisierter Update-Hinweis.
+- **CI und Deployment**: Ein GitHub-Actions-Workflow prüft bei jedem Push und Pull Request Typen, Unit-/Komponententests, Produktions-Build und Playwright-E2E-Tests; bei Push auf `main` wird der Build nach erfolgreichen Checks automatisch auf GitHub Pages (`https://wombart.github.io/KettlebellLog/`) veröffentlicht.
 - **Nicht in diesem Change**: Der PDF-Bericht wird als eigener Folge-Change `add-pdf-export` geplant und umgesetzt.
 
 ## Capabilities
@@ -34,4 +35,5 @@ Keine – das Projekt startet ohne bestehende Spezifikationen. Der Folge-Change 
 
 - Greenfield-Projekt: Es entsteht der komplette Anwendungscode im Projektverzeichnis.
 - Laufzeitabhängigkeiten: `react`, `react-dom`, `dexie`, `zod` und lokale Schrift (`@fontsource/*`); PWA über `vite-plugin-pwa`. Kein i18n-Paket nötig (typisierte Wörterbücher). `jspdf` kommt erst mit `add-pdf-export` hinzu.
+- CI/CD: neuer Workflow `.github/workflows/ci.yml` (GitHub Actions) mit Test-/Build-Job für Push und Pull Requests sowie Deploy-Job auf GitHub Pages für `main`; der Vite-Basispfad wird auf die Projektseite `/KettlebellLog/` ausgerichtet.
 - Keine bestehenden APIs, Datenbanken oder Integrationen werden verändert; kein Server, keine Authentifizierung, keine Synchronisation zwischen Geräten und keine Übertragung von Trainingsdaten.
