@@ -2,36 +2,41 @@
 
 ## Purpose
 
-Beschreibt den Export der Trainingsdaten eines Tages als JSON-Datei und als PDF-Bericht sowie das Herunterladen und Teilen dieser Dateien.
+Beschreibt den Export der Trainingsdaten eines Tages als herunterladbare bzw. teilbare Share-Datei sowie die sprachabhängige Aufbereitung der Exportdaten.
 
 ## ADDED Requirements
 
 ### Requirement: Exportumfang und Datumsauswahl
 
-Der Nutzer SHALL für den Export einen Tag auswählen können (Standard: heutiger Tag). Exportiert werden alle an diesem Tag gespeicherten Trainings mit allen Werten. Für einen Tag ohne Trainings MUST kein Export erzeugt werden; stattdessen SHALL eine verständliche Meldung erscheinen.
+Der Nutzer SHALL für einen Export einen Tag auswählen können (Standard: heutiger Tag). Ein Export MUST alle an diesem Tag gespeicherten Trainings mit allen Werten enthalten. Für einen Tag ohne Trainings MUST kein Export erzeugt werden; stattdessen SHALL eine verständliche Meldung in der aktiven Sprache erscheinen.
 
 #### Scenario: Export für einen Tag mit Trainings
 
-- **WHEN** der Nutzer für einen Tag mit mindestens einem gespeicherten Training einen Export als JSON oder PDF wählt
+- **WHEN** der Nutzer für einen Tag mit mindestens einem gespeicherten Training einen Export wählt
 - **THEN** wird eine Datei mit den Daten aller Trainings dieses Tages erzeugt und zum Herunterladen bzw. Teilen angeboten
 
 #### Scenario: Export für einen Tag ohne Trainings
 
 - **WHEN** der Nutzer für einen Tag ohne gespeicherte Trainings einen Export wählt
-- **THEN** wird keine Datei erzeugt und eine Meldung weist darauf hin, dass für diesen Tag keine Trainings vorhanden sind
+- **THEN** wird keine Datei erzeugt und eine Meldung in der aktiven Sprache weist darauf hin, dass für diesen Tag keine Trainings vorhanden sind
 
 ### Requirement: JSON-Export
 
-Die App SHALL eine gültige UTF-8-JSON-Datei mit dem Namen `kettlebell-log-JJJJ-MM-TT.json` erzeugen. Die Datei MUST auf oberster Ebene `version` (aktuell `1`), `date` (`JJJJ-MM-TT`), `exportedAt` (ISO-8601-Zeitstempel), `totals` (Summen des Tages: `trainings`, `sets`, `reps`, `volumeKg`) und `trainings` (Liste aller Trainings des Tages) enthalten.
+Die App SHALL eine gültige UTF-8-JSON-Datei namens `kettlebell-log-JJJJ-MM-TT.json` erzeugen. Die Datei MUST auf oberster Ebene `version` (`1`), `date` (`JJJJ-MM-TT`), `exportedAt` (ISO-8601), `totals` (`trainings`, `sets`, `reps`, `volumeKg`) und `trainings` (alle Trainings des Tages) enthalten. Schlüssel und Zahlenwerte MUST sprachunabhängig sein; Übungsnamen SHALL in der aktiven Sprache erscheinen.
 
 #### Scenario: JSON enthält alle Werte
 
 - **WHEN** der Nutzer für einen Tag mit Trainings den JSON-Export wählt
 - **THEN** wird die Datei `kettlebell-log-2026-12-29.json` heruntergeladen und enthält gültiges JSON mit Datum, allen Trainings, allen Übungen, allen Sätzen und den abgeleiteten Summen
 
+#### Scenario: Übungsnamen folgen der aktiven Sprache
+
+- **WHEN** ein Training mit dem Katalogeintrag `overhead-press` auf Englisch exportiert wird und danach auf Deutsch
+- **THEN** enthält die englische JSON-Datei den Übungsnamen `Overhead Press` und die deutsche `Schulterdrücken`
+
 ### Requirement: Struktur der Trainings im JSON-Export
 
-Jedes Training in `trainings` MUST `id`, `date`, `durationMinutes` (Zahl oder `null`), `note` (Text oder `null`), `exercises` (Liste aus `name` und `sets` mit `reps` und `weightKg`) sowie `totals` (`sets`, `reps`, `volumeKg`) enthalten. Optionale Angaben ohne Wert MUST als `null` ausgegeben werden.
+Jedes Training in `trainings` MUST `id`, `date`, `durationMinutes` (Zahl oder `null`), `note` (Text oder `null`), `exercises` (Liste aus `name` und `sets` mit `reps` und `weightKg`) sowie `totals` (`sets`, `reps`, `volumeKg`) enthalten. Optionale Angaben ohne Wert MUST als `null` ausgegeben werden. Die Katalog-ID einer Übung MUST NOT im JSON erscheinen.
 
 #### Scenario: Optionale Angaben fehlen
 
@@ -43,47 +48,23 @@ Jedes Training in `trainings` MUST `id`, `date`, `durationMinutes` (Zahl oder `n
 - **WHEN** ein Training mit den Sätzen 15×24 kg und 12×24 kg exportiert wird
 - **THEN** enthält der JSON-Eintrag des Trainings `totals.sets = 2`, `totals.reps = 27` und `totals.volumeKg = 648`
 
-### Requirement: PDF-Export
+#### Scenario: Katalog-ID bleibt unsichtbar
 
-Die App SHALL einen lesbaren PDF-Bericht mit dem Namen `kettlebell-log-JJJJ-MM-TT.pdf` erzeugen. Der Bericht MUST das Datum, alle Trainings des Tages mit Dauer (falls angegeben), Notiz (falls angegeben), allen Übungen, allen Sätzen (Wiederholungen und Gewicht in `kg`), den Trainingssummen und der Tageszusammenfassung darstellen. Der Inhalt MUST vollständig sein, ohne Text abzuschneiden oder zu überlappen; bei mehr Inhalt als auf eine Seite passt, MUST der Bericht auf weitere Seiten umbrechen.
+- **WHEN** ein Training mit einer Katalogübung exportiert wird
+- **THEN** enthält der JSON-Eintrag der Übung `name` und `sets`, aber kein Feld `catalogId`
 
-#### Scenario: PDF für ein Training
+### Requirement: JSON-Datei herunterladen
 
-- **WHEN** der Nutzer für einen Tag mit einem Training den PDF-Export wählt
-- **THEN** wird die Datei `kettlebell-log-2026-12-29.pdf` heruntergeladen und enthält Datum, Training, Übungen, Sätze, Gewichte und Summen
-
-#### Scenario: PDF über mehrere Seiten
-
-- **WHEN** ein Tag so viele Trainings enthält, dass der Bericht nicht auf eine Seite passt
-- **THEN** enthält das PDF alle Trainings vollständig auf mehreren Seiten, ohne abgeschnittene oder überlappende Texte
-
-#### Scenario: Deutsche Darstellung im PDF
-
-- **WHEN** ein Training für den 29.12.2026 mit 12,5 kg exportiert wird
-- **THEN** zeigt das PDF das Datum als `29.12.2026` und das Gewicht als `12,5 kg`
-
-### Requirement: Herunterladen der Share-Datei
-
-Der Nutzer SHALL JSON- und PDF-Datei jederzeit herunterladen können. Der Download MUST unabhängig von der Verfügbarkeit der Web Share API funktionieren.
+Der Nutzer SHALL die JSON-Datei jederzeit herunterladen können. Der Download MUST unabhängig von der Verfügbarkeit der Web Share API funktionieren.
 
 #### Scenario: JSON herunterladen
 
 - **WHEN** der Nutzer in der Export-Ansicht „JSON herunterladen“ wählt
 - **THEN** wird die JSON-Datei mit dem korrekten Dateinamen heruntergeladen
 
-#### Scenario: PDF herunterladen
+### Requirement: JSON-Datei teilen
 
-- **WHEN** der Nutzer in der Export-Ansicht „PDF herunterladen“ wählt
-- **THEN** wird die PDF-Datei mit dem korrekten Dateinamen heruntergeladen
-
-### Requirement: Share-Datei teilen
-
-Auf Geräten mit unterstützter Web Share API für Dateien SHALL die App das Teilen der JSON- und PDF-Datei mit dem jeweils korrekten MIME-Typ (`application/json` für JSON, `application/pdf` für PDF) anbieten. Die Verfügbarkeit MUST vor dem Anbieten geprüft werden. Ist die Teilen-Aktion nicht verfügbar oder wird sie abgebrochen, MUST die App ohne Fehlerzustand nutzbar bleiben und der Download weiterhin möglich sein.
-
-#### Scenario: PDF teilen
-
-- **WHEN** der Nutzer auf einem unterstützten Gerät „PDF teilen“ wählt
-- **THEN** öffnet sich der systemeigene Share-Dialog mit der PDF-Datei und dem MIME-Typ `application/pdf`
+Auf Geräten mit unterstützter Web Share API für Dateien SHALL die App das Teilen der JSON-Datei mit dem MIME-Typ `application/json` anbieten. Die Verfügbarkeit MUST vor dem Anbieten geprüft werden. Ist die Teilen-Aktion nicht verfügbar oder wird sie abgebrochen, MUST die App ohne Fehlerzustand nutzbar bleiben und der Download weiterhin möglich sein.
 
 #### Scenario: JSON teilen
 
@@ -95,11 +76,21 @@ Auf Geräten mit unterstützter Web Share API für Dateien SHALL die App das Tei
 - **WHEN** der Browser die Freigabe von Dateien nicht unterstützt
 - **THEN** wird die Teilen-Aktion nicht angeboten bzw. auf den Download verwiesen und der Download bleibt möglich
 
+#### Scenario: Teilen abgebrochen
+
+- **WHEN** der Nutzer den systemeigenen Share-Dialog abbricht
+- **THEN** bleibt die Export-Ansicht unverändert nutzbar und es erscheint keine Fehlermeldung
+
 ### Requirement: Aktualität der Share-Datei
 
-Jeder Export SHALL den zum Zeitpunkt der Erzeugung gespeicherten Stand des gewählten Tages wiedergeben. Nach einer Änderung an Trainings MUST ein erneuter Export mit den aktuellen Daten erzeugt werden.
+Jeder Export SHALL den zum Zeitpunkt der Erzeugung gespeicherten Stand des gewählten Tages in der aktiven Sprache wiedergeben. Nach einer Änderung an Trainings oder einem Sprachwechsel MUST ein erneuter Export mit den aktuellen Daten und Texten erzeugt werden.
 
 #### Scenario: Export nach Änderung
 
 - **WHEN** der Nutzer ein Training ändert und anschließend erneut exportiert
 - **THEN** enthält die neu erzeugte Datei die geänderten Werte und Summen
+
+#### Scenario: Export nach Sprachwechsel
+
+- **WHEN** der Nutzer die Sprache wechselt und anschließend erneut exportiert
+- **THEN** enthält die neu erzeugte Datei Beschriftungen, Datumsformat und Übungsnamen der neuen Sprache (soweit im Format vorhanden)

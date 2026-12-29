@@ -1,6 +1,10 @@
 # Spec Delta
 
-## MODIFIED Requirements
+## Purpose
+
+Stellt einen fest eingebauten, zweisprachigen und offline verfügbaren Katalog von Kettlebell-Übungen bereit, aus dem Übungen im Trainingsformular gesucht, nach Kategorien gefiltert und ausgewählt werden.
+
+## ADDED Requirements
 
 ### Requirement: Eingebauter Übungskatalog
 
@@ -148,19 +152,19 @@ Ein Training MUST eine Übung mit ihrer Katalog-ID sowie dem englischen und dem 
 
 ### Requirement: Übungsname in Historie und Exporten
 
-In Historie, SharePic, JSON-Export und PDF-Bericht MUST der Übungsname in der aktiven Sprache verwendet werden. Nach einem Sprachwechsel SHALL die Historie den neuen Namen zeigen, und SharePic sowie Share-Datei SHALL beim nächsten Erzeugen den neuen Namen enthalten. Die Katalog-ID MUST NOT in sichtbaren Texten oder im JSON-Export erscheinen.
+In Historie, SharePic und JSON-Export MUST der Übungsname in der aktiven Sprache verwendet werden. Nach einem Sprachwechsel SHALL die Historie den neuen Namen zeigen, und SharePic sowie Share-Datei SHALL beim nächsten Erzeugen den neuen Namen enthalten. Die Katalog-ID MUST NOT in sichtbaren Texten oder im JSON-Export erscheinen.
 
 #### Scenario: Deutsche Darstellung in Historie und Exporten
 
 - **WHEN** in deutscher Sprache ein Training mit dem Katalogeintrag `overhead-press` gespeichert und exportiert wird
-- **THEN** erscheint „Schulterdrücken“ in Historie, SharePic, JSON-Export und PDF-Bericht
+- **THEN** erscheint „Schulterdrücken“ in Historie, SharePic und JSON-Export
 
 #### Scenario: Englische Darstellung in Historie und Exporten
 
 - **WHEN** in englischer Sprache ein Training mit dem Katalogeintrag `overhead-press` gespeichert und exportiert wird
-- **THEN** erscheint „Overhead Press“ in Historie, SharePic, JSON-Export und PDF-Bericht
+- **THEN** erscheint „Overhead Press“ in Historie, SharePic und JSON-Export
 
 #### Scenario: Katalog-ID bleibt unsichtbar
 
-- **WHEN** der JSON-Export und die sichtbaren Ansichten geprüft werden
+- **WHEN** die sichtbaren Ansichten und der JSON-Export geprüft werden
 - **THEN** erscheint die Katalog-ID weder in sichtbaren Texten noch als Feld im JSON-Export

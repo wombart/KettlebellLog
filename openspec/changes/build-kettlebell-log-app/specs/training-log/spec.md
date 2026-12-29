@@ -2,7 +2,7 @@
 
 ## Purpose
 
-Beschreibt die Erfassung, Bearbeitung, Löschung und Anzeige von Kettlebell-Trainings mit Datum, Dauer, Notiz sowie Übungen mit Sätzen, Wiederholungen und Gewicht.
+Beschreibt die Erfassung, Bearbeitung, Löschung und Anzeige von Kettlebell-Trainings mit Datum, Dauer, Notiz sowie Übungen aus dem Katalog mit Sätzen, Wiederholungen und Gewicht.
 
 ## ADDED Requirements
 
@@ -27,16 +27,16 @@ Ein Nutzer SHALL ein Training mit Datum, optionaler Dauer in Minuten und optiona
 
 ### Requirement: Übungen und Sätze erfassen
 
-Jedes Training SHALL aus mindestens einer Übung mit einem Namen und mindestens einem Satz bestehen. Ein Satz MUST eine Wiederholungszahl (positive ganze Zahl) und ein Gewicht in Kilogramm (Zahl größer oder gleich 0, Dezimalwerte mit einer Nachkommastelle erlaubt) enthalten. Übungen und Sätze SHALL innerhalb des Trainingsformulars hinzugefügt und entfernt werden können.
+Jedes Training SHALL aus mindestens einer Übung mit mindestens einem Satz bestehen. Eine Übung MUST aus dem eingebauten Übungskatalog ausgewählt werden. Ein Satz MUST eine Wiederholungszahl (positive ganze Zahl) und ein Gewicht in Kilogramm (Zahl größer oder gleich 0, Dezimalwerte mit einer Nachkommastelle erlaubt) enthalten. Übungen und Sätze SHALL im Trainingsformular hinzugefügt und entfernt werden können.
 
 #### Scenario: Übung mit mehreren Sätzen hinzufügen
 
-- **WHEN** der Nutzer eine Übung „Kettlebell Swing“ mit zwei Sätzen (15 Wiederholungen zu 24 kg und 12 Wiederholungen zu 24 kg) erfasst
+- **WHEN** der Nutzer die Katalogübung „Kettlebell Swing“ mit zwei Sätzen (15 Wiederholungen zu 24 kg und 12 Wiederholungen zu 24 kg) erfasst
 - **THEN** wird die Übung mit beiden Sätzen und ihren Werten gespeichert
 
 #### Scenario: Mehrere Übungen in einem Training
 
-- **WHEN** der Nutzer einem Training eine weitere Übung mit eigenen Sätzen hinzufügt
+- **WHEN** der Nutzer einem Training eine weitere Katalogübung mit eigenen Sätzen hinzufügt
 - **THEN** werden beide Übungen in der eingegebenen Reihenfolge im Training gespeichert
 
 #### Scenario: Übung entfernen
@@ -46,7 +46,7 @@ Jedes Training SHALL aus mindestens einer Übung mit einem Namen und mindestens 
 
 ### Requirement: Eingabevalidierung
 
-Die App SHALL ungültige Eingaben ablehnen und mit einer verständlichen deutschen Fehlermeldung am betroffenen Feld anzeigen. Ungültig sind insbesondere: fehlendes oder ungültiges Datum, negative oder nicht-ganzzahlige Dauer, leere Übungsnamen, Wiederholungen kleiner oder gleich 0 sowie negative Gewichte. Ungültige Daten MUST NOT gespeichert werden.
+Die App SHALL ungültige Eingaben ablehnen und mit einer verständlichen Fehlermeldung in der aktiven Sprache am betroffenen Feld anzeigen. Ungültig sind insbesondere: fehlendes oder ungültiges Datum, negative oder nicht-ganzzahlige Dauer, keine Auswahl einer Übung aus dem Katalog, Wiederholungen kleiner oder gleich 0 sowie negative Gewichte. Ungültige Daten MUST NOT gespeichert werden.
 
 #### Scenario: Training ohne Übung speichern
 
@@ -63,10 +63,20 @@ Die App SHALL ungültige Eingaben ablehnen und mit einer verständlichen deutsch
 - **WHEN** der Nutzer für einen Satz ein negatives Gewicht eingibt und speichert
 - **THEN** wird das Training nicht gespeichert und am Gewichtsfeld erscheint eine Fehlermeldung
 
-#### Scenario: Leerer Übungsname
+#### Scenario: Keine Übung aus dem Katalog ausgewählt
 
-- **WHEN** der Nutzer eine Übung ohne Namen zu speichern versucht
+- **WHEN** der Nutzer eine Übung ohne Auswahl aus dem Katalog zu speichern versucht
 - **THEN** wird das Training nicht gespeichert und am Übungsfeld erscheint eine Fehlermeldung
+
+#### Scenario: Fehlermeldung in der englischen Oberfläche
+
+- **WHEN** die Oberfläche auf Englisch steht und der Nutzer ein negatives Gewicht oder eine ungültige Wiederholungszahl eingibt und speichert
+- **THEN** erscheint die Fehlermeldung am betroffenen Feld auf Englisch
+
+#### Scenario: Fehlermeldung in der deutschen Oberfläche
+
+- **WHEN** die Oberfläche auf Deutsch steht und der Nutzer ein negatives Gewicht oder eine ungültige Wiederholungszahl eingibt und speichert
+- **THEN** erscheint die Fehlermeldung am betroffenen Feld auf Deutsch
 
 ### Requirement: Training bearbeiten
 
@@ -84,7 +94,7 @@ Der Nutzer SHALL ein gespeichertes Training bearbeiten können. Das Bearbeiten M
 
 ### Requirement: Training löschen
 
-Der Nutzer SHALL ein gespeichertes Training löschen können. Vor dem Löschen MUST eine Bestätigung erforderlich sein. Nach der Bestätigung SHALL das Training dauerhaft aus der lokalen Datenhaltung entfernt werden.
+Der Nutzer SHALL ein gespeichertes Training löschen können. Vor dem Löschen MUST eine Bestätigung in der aktiven Sprache erforderlich sein. Nach der Bestätigung SHALL das Training dauerhaft aus der lokalen Datenhaltung entfernt werden.
 
 #### Scenario: Löschen bestätigen
 
@@ -98,12 +108,12 @@ Der Nutzer SHALL ein gespeichertes Training löschen können. Vor dem Löschen M
 
 ### Requirement: Trainingshistorie anzeigen
 
-Die App SHALL alle gespeicherten Trainings chronologisch absteigend nach Datum anzeigen (neueste zuerst). Jeder Eintrag MUST Datum, Dauer (falls angegeben), Notiz (falls angegeben) sowie alle Übungen mit ihren Sätzen (Wiederholungen und Gewicht) darstellen. Bei gleichem Datum SHALL die zuletzt erstellte Trainingsgruppe zuerst erscheinen.
+Die App SHALL alle gespeicherten Trainings chronologisch absteigend nach Datum anzeigen (neueste zuerst). Jeder Eintrag MUST Datum, Dauer (falls angegeben), Notiz (falls angegeben) sowie alle Übungen mit ihren Sätzen (Wiederholungen und Gewicht) in der aktiven Sprache darstellen. Bei gleichem Datum SHALL die zuletzt erstellte Trainingsgruppe zuerst erscheinen.
 
 #### Scenario: Leere Historie
 
 - **WHEN** noch kein Training gespeichert wurde
-- **THEN** zeigt die Historie einen Hinweis, dass noch keine Trainings vorhanden sind, und bietet das Anlegen eines Trainings an
+- **THEN** zeigt die Historie einen Hinweis in der aktiven Sprache, dass noch keine Trainings vorhanden sind, und bietet das Anlegen eines Trainings an
 
 #### Scenario: Mehrere Trainings an verschiedenen Tagen
 

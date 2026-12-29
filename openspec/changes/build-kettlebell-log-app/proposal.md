@@ -2,33 +2,36 @@
 
 ## Why
 
-Kettlebell-Trainings werden häufig auf Papier oder in Notizen festgehalten, wodurch Ergebnisse schwer nachvollziehbar und noch schwerer teilbar sind. Eine schlanke, installierbare Web-App soll Trainings erfassen und die Ergebnisse als SharePic oder als Datei (JSON/PDF) mit Datum und allen Trainings und Werten teilbar machen. Da das Projekt bisher nur aus einer Ideenskizze (`IDEA.md`) besteht, wird die App als erster vollständiger Stand umgesetzt.
+Kettlebell-Trainings werden häufig auf Papier oder in Notizen festgehalten, wodurch Ergebnisse schwer nachvollziehbar und noch schwerer teilbar sind. Eine schlanke, installierbare und offline nutzbare Web-App soll Trainings mit Übungen aus einem festen Katalog erfassen und die Ergebnisse als SharePic oder JSON-Datei teilbar machen. Englisch als Standardsprache mit wählbarem Deutsch macht die App für eine breitere Nutzergruppe verständlich. Da das Projekt bisher nur aus einer Ideenskizze (`IDEA.md`) besteht, wird die App in diesem einen, konsolidierten Change im Zielzustand geplant; der PDF-Bericht folgt als eigener Change `add-pdf-export`.
 
 ## What Changes
 
-- Neue Web-App / PWA **Kettlebell Log** ohne Backend und ohne Benutzerkonten; alle Daten bleiben lokal auf dem Gerät.
-- Trainingserfassung: Training mit Datum, Dauer und Notiz anlegen, bearbeiten und löschen; Übungen mit Sätzen, Wiederholungen und Gewicht erfassen.
-- Trainingshistorie: Trainings chronologisch anzeigen und die Werte eines Trainings (Summen wie Gesamtvolumen, Anzahl Sätze) nachvollziehbar darstellen.
-- **SharePic**: Ein Bild erzeugen, das Datum und alle Trainings mit ihren Werten enthält; Vorschau anzeigen und über die Web Share API teilen oder als Bilddatei speichern.
-- **Share-Datei**: Ein Export als **JSON** (vollständige, maschinenlesbare Daten) und als **PDF** (lesbarer Bericht) mit Datum und allen Trainings und Werten; Download bzw. Teilen.
-- Offline-fähige, installierbare PWA (Manifest, Service Worker), die auch ohne Netzverbindung funktioniert.
+- Neue Web-App / PWA **Kettlebell Log** ohne Backend und ohne Benutzerkonten; alle Daten und die Sprachwahl bleiben lokal auf dem Gerät, die App ist offline nutzbar.
+- **Zweisprachigkeit**: Englisch ist Standard beim ersten Start (unabhängig von der Browser-Sprache), Deutsch ist über einen Umschalter wählbar und wird lokal gespeichert. Alle Oberflächentexte, Fehlermeldungen, Dialoge und Pluralformen sind in beiden Sprachen vorhanden. Formate: Deutsch `29.12.2026`/`12,5 kg`, Englisch `29 Dec 2026`/`12.5 kg`; Dateinamen (`kettlebell-log-JJJJ-MM-TT.<endung>`) und JSON-Schlüssel/-Zahlen bleiben sprachunabhängig.
+- **Zweisprachiger Übungskatalog** mit 29 Kettlebell-Übungen in 6 Kategorien; Übungen werden über einen Dialog mit Suche, Kategoriefilter und zuletzt verwendeten Übungen ausgewählt – keine freie Übungseingabe. Trainings speichern Katalog-ID sowie englischen und deutschen Namen.
+- **Trainingserfassung**: Training mit Datum (Standard: heute), optionaler Dauer und Notiz anlegen, bearbeiten und mit Bestätigung löschen; Übungen mit Sätzen, Wiederholungen und Gewicht; Validierung mit Fehlermeldungen in der aktiven Sprache; Historie mit Trainings- und Tagessummen.
+- **SharePic**: PNG-Bild mit Datum und allen Trainings des gewählten Tages in der aktiven Sprache; Vorschau; Teilen über die Web Share API oder Speichern als Bild.
+- **Share-Datei**: JSON-Export mit versioniertem Schema und allen Trainings des Tages (Übungsnamen in der aktiven Sprache); Download und Teilen über die Web Share API.
+- **PWA**: Manifest, Service Worker, Offline-Nutzung und lokalisierter Update-Hinweis.
+- **Nicht in diesem Change**: Der PDF-Bericht wird als eigener Folge-Change `add-pdf-export` geplant und umgesetzt.
 
 ## Capabilities
 
 ### New Capabilities
 
-- `offline-pwa`: Installierbare, offline nutzbare App-Hülle mit Manifest, Service Worker und lokaler Datenhaltung.
-- `training-log`: Erfassen, Bearbeiten, Löschen und Anzeigen von Kettlebell-Trainings inklusive Übungen, Sätzen, Wiederholungen, Gewicht, Datum, Dauer und Notiz.
-- `share-pic`: Erzeugung eines SharePics mit Datum und allen Trainings und Werten sowie Teilen über die Web Share API oder Speichern als Bild.
-- `share-file`: Export der Trainingsdaten als JSON-Datei und als PDF-Bericht mit Datum und allen Trainings und Werten sowie Download bzw. Teilen.
+- `offline-pwa`: Installierbare, offline nutzbare App-Hülle mit Manifest, Service Worker, lokaler Datenhaltung, Update-Hinweis sowie mobiler und sprachgerechter Oberfläche.
+- `localization`: Sprachumschaltung Englisch (Standard) / Deutsch, lokale Speicherung der Sprachwahl, vollständige Übersetzung der Oberfläche, Pluralisierung, sprachabhängige Datums- und Zahlenformate sowie Sprachkennzeichnung.
+- `exercise-catalog`: Fest eingebauter, zweisprachiger Kettlebell-Übungskatalog mit Kategorien, Suche, Kategoriefilter, zuletzt verwendeten Übungen, beständigen Namens-Snapshots und sprachrichtiger Anzeige in Historie und Exporten.
+- `training-log`: Erfassen, Validieren, Bearbeiten, Löschen und Anzeigen von Trainings mit Übungen aus dem Katalog, Sätzen, Wiederholungen, Gewicht, Datum, Dauer, Notiz sowie Summen.
+- `share-pic`: Erzeugung und Vorschau eines SharePics in der aktiven Sprache sowie Teilen über die Web Share API oder Speichern als PNG.
+- `share-file`: Export der Trainingsdaten eines Tages als JSON-Datei mit sprachabhängigen Übungsnamen sowie Herunterladen und Teilen.
 
 ### Modified Capabilities
 
-Keine – das Projekt startet ohne bestehende Spezifikationen.
+Keine – das Projekt startet ohne bestehende Spezifikationen. Der Folge-Change `add-pdf-export` erweitert später `share-file` um den PDF-Bericht.
 
 ## Impact
 
-- Greenfield-Projekt: Es entsteht der komplette Anwendungscode im Projektverzeichnis; der Tech-Stack wird in `design.md` festgelegt.
-- Neue Abhängigkeiten für UI, PWA-Unterstützung, PDF-Erzeugung und Bild-Erzeugung.
-- Keine bestehenden APIs, Datenbanken oder Integrationen werden verändert.
-- Kein Server, keine Authentifizierung, keine Synchronisation zwischen Geräten.
+- Greenfield-Projekt: Es entsteht der komplette Anwendungscode im Projektverzeichnis.
+- Laufzeitabhängigkeiten: `react`, `react-dom`, `dexie`, `zod` und lokale Schrift (`@fontsource/*`); PWA über `vite-plugin-pwa`. Kein i18n-Paket nötig (typisierte Wörterbücher). `jspdf` kommt erst mit `add-pdf-export` hinzu.
+- Keine bestehenden APIs, Datenbanken oder Integrationen werden verändert; kein Server, keine Authentifizierung, keine Synchronisation zwischen Geräten und keine Übertragung von Trainingsdaten.

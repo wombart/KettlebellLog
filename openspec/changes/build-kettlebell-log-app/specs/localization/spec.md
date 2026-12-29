@@ -102,8 +102,8 @@ Die App SHALL Datum und Zahlen in der aktiven Sprache formatieren. Deutsch: Datu
 
 #### Scenario: Dateinamen und JSON-Zahlen sind sprachunabhängig
 
-- **WHEN** derselbe Tag in englischer und in deutscher Sprache als JSON und PDF exportiert wird
-- **THEN** sind die Dateinamen identisch (`kettlebell-log-2026-12-29.json` bzw. `.pdf`) und die JSON-Zahlenwerte gleich
+- **WHEN** derselbe Tag in englischer und in deutscher Sprache als JSON exportiert wird
+- **THEN** ist der Dateiname identisch (`kettlebell-log-2026-12-29.json`) und die JSON-Zahlenwerte sind gleich
 
 ### Requirement: Sprachkennzeichnung der Seite
 

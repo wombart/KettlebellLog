@@ -2,7 +2,7 @@
 
 ## Purpose
 
-Beschreibt die installierbare, offline nutzbare Web-App-Hülle (PWA) von Kettlebell Log, die ohne Backend auskommt und alle Daten lokal auf dem Gerät hält.
+Beschreibt die installierbare, offline nutzbare Web-App-Hülle (PWA) von Kettlebell Log, die ohne Backend auskommt und alle Daten sowie die Sprachwahl lokal auf dem Gerät hält.
 
 ## ADDED Requirements
 
@@ -22,12 +22,12 @@ Die App SHALL als installierbare PWA mit gültigem Web-App-Manifest (Name, Kurzn
 
 ### Requirement: Offline-Nutzung
 
-Die App SHALL nach dem ersten erfolgreichen Laden alle Seiten, Skripte, Styles, Schriften und statischen Assets über einen Service Worker cachen, sodass Start, Erfassung, Anzeige, SharePic-Erzeugung und Exporte auch ohne Netzwerkverbindung funktionieren.
+Die App SHALL nach dem ersten erfolgreichen Laden alle Seiten, Skripte, Styles, Schriften und statischen Assets über einen Service Worker cachen, sodass Start, Erfassung, Anzeige, Sprachwechsel, SharePic-Erzeugung und Exporte auch ohne Netzwerkverbindung funktionieren.
 
 #### Scenario: Vollständige Nutzung ohne Netzwerk
 
 - **WHEN** die App zuvor mindestens einmal erfolgreich geladen wurde und das Gerät anschließend keine Netzwerkverbindung hat
-- **THEN** lädt die App vollständig und Trainings können erfasst, bearbeitet, angezeigt sowie als SharePic und Share-Datei exportiert werden
+- **THEN** lädt die App vollständig und Trainings können erfasst, bearbeitet, angezeigt sowie als SharePic und JSON-Datei exportiert werden; auch ein Sprachwechsel ist möglich
 
 #### Scenario: Erstbesuch ohne Netzwerk
 
@@ -36,7 +36,7 @@ Die App SHALL nach dem ersten erfolgreichen Laden alle Seiten, Skripte, Styles, 
 
 ### Requirement: Lokale Datenhaltung
 
-Alle Trainingsdaten SHALL ausschließlich lokal auf dem Gerät des Nutzers gespeichert werden. Die App MUST ohne Backend, Benutzerkonto und ohne Übertragung von Trainingsdaten an Server funktionieren.
+Alle Trainingsdaten und die gewählte Sprache SHALL ausschließlich lokal auf dem Gerät des Nutzers gespeichert werden. Die App MUST ohne Backend, Benutzerkonto und ohne Übertragung von Trainingsdaten an Server funktionieren.
 
 #### Scenario: Daten bleiben nach Neustart erhalten
 
@@ -50,23 +50,28 @@ Alle Trainingsdaten SHALL ausschließlich lokal auf dem Gerät des Nutzers gespe
 
 ### Requirement: Aktualisierung der App
 
-Die App SHALL neue Versionen beim nächsten Start oder über einen sichtbaren Update-Hinweis laden, ohne gespeicherte Trainingsdaten zu verlieren.
+Die App SHALL neue Versionen beim nächsten Start oder über einen sichtbaren, in der aktiven Sprache beschrifteten Update-Hinweis laden, ohne gespeicherte Trainingsdaten zu verlieren.
 
 #### Scenario: Neue Version wird bereitgestellt
 
 - **WHEN** eine neue App-Version veröffentlicht wurde, das Gerät online ist und die App geöffnet wird
 - **THEN** erhält der Nutzer die neue Version und alle zuvor gespeicherten Trainings bleiben unverändert erhalten
 
-### Requirement: Mobile-first Bedienung und deutsche Oberfläche
+### Requirement: Mobile-first Bedienung und Sprachformate
 
-Die Oberfläche SHALL responsive für Smartphone- und Desktop-Bildschirme gestaltet sein und MUST in deutscher Sprache erscheinen. Datumsangaben SHALL als `TT.MM.JJJJ` und Gewichte mit der Einheit `kg` angezeigt werden.
+Die Oberfläche SHALL responsive für Smartphone- und Desktop-Bildschirme gestaltet sein und MUST in der aktiven Sprache erscheinen (Englisch als Standard, Deutsch wählbar). Datums- und Gewichtsangaben SHALL gemäß dem aktiven Sprachformat dargestellt werden. Alle Bedienelemente MUST ohne horizontales Scrollen erreichbar sein und Touch-Ziele haben mindestens 44×44 Pixel.
 
 #### Scenario: Bedienung auf dem Smartphone
 
 - **WHEN** die App auf einem Smartphone-Bildschirm geöffnet wird
 - **THEN** sind alle Bedienelemente ohne horizontales Scrollen erreichbar und Touch-Ziele haben mindestens 44×44 Pixel
 
+#### Scenario: Englische Schreibweise
+
+- **WHEN** in englischer Sprache ein Training für den 29. Dezember 2026 mit 12,5 kg angezeigt wird
+- **THEN** erscheinen Datum als `29 Dec 2026` und Gewicht als `12.5 kg`
+
 #### Scenario: Deutsche Schreibweise
 
-- **WHEN** ein Training für den 29. Dezember 2026 mit 12,5 kg angezeigt wird
+- **WHEN** in deutscher Sprache ein Training für den 29. Dezember 2026 mit 12,5 kg angezeigt wird
 - **THEN** erscheinen Datum als `29.12.2026` und Gewicht als `12,5 kg`
