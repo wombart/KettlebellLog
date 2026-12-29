@@ -1,0 +1,15 @@
+# Persönliche Ideenskizze (nicht ins Repository)
+IDEA.md
+
+# Abhängigkeiten und Build-Ausgaben
+node_modules/
+dist/
+
+# Testergebnisse
+coverage/
+playwright-report/
+test-results/
+
+# Betriebssystem- und Editor-Dateien
+.DS_Store
+Thumbs.db
